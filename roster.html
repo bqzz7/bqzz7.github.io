@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
 <link rel="preload" href="./assets/fonts/site-sans.58d7384b.woff2" as="font" type="font/woff2">
-<link rel="stylesheet" href="./assets/css/style.css?v=13">
+<link rel="stylesheet" href="./assets/css/style.css?v=15">
 <script>
 (function(){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-skin','archive');})();
 document.documentElement.classList.add('js');
@@ -130,7 +130,7 @@ document.documentElement.classList.add('js');
 
         <article class="gh-card" data-status="filed">
           <div class="gh-card__hd"><span class="gh-no">IX</span><span class="gh-code">GH-009</span></div>
-          <div class="gh-card__art"><img src="./assets/img/ghost/09-白玖-肖像.jpg" alt="白玖 肖像" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <div class="gh-card__art" data-shots="./assets/img/ghost/09-白玖-肖像-02.jpg,./assets/img/ghost/09-白玖-肖像-03.jpg"><img src="./assets/img/ghost/09-白玖-肖像.jpg" alt="白玖 肖像" width="1200" height="1200" loading="lazy" decoding="async"></div>
           <h2 class="gh-card__name">白玖</h2>
           <p class="gh-card__note">操心大家的大姐姐。</p>
           <div class="gh-card__ft"><span>在档</span></div>
@@ -171,13 +171,18 @@ document.documentElement.classList.add('js');
   <figure class="gh-viewer__panel">
     <button class="gh-viewer__close" type="button" data-view-close aria-label="关闭（ESC）">✕</button>
     <div class="gh-viewer__media">
-      <img id="ghViewImg" alt="" decoding="async">
+      <div class="gh-stack" id="ghStack" hidden></div>
       <span class="gh-viewer__none" id="ghViewNone" hidden>NO PORTRAIT</span>
     </div>
     <figcaption class="gh-viewer__meta">
       <span class="gh-viewer__no" id="ghViewNo"></span>
       <h3 class="gh-viewer__name" id="ghViewName"></h3>
       <p class="gh-viewer__note" id="ghViewNote"></p>
+      <span class="gh-viewer__pager" id="ghViewPager" hidden>
+        <button type="button" class="gh-viewer__nav" data-nav="prev" aria-label="上一张">‹</button>
+        <span class="gh-viewer__count" id="ghViewCount">1 / 1</span>
+        <button type="button" class="gh-viewer__nav" data-nav="next" aria-label="下一张">›</button>
+      </span>
       <span class="gh-viewer__stat" id="ghViewStat"></span>
     </figcaption>
   </figure>
@@ -239,37 +244,103 @@ document.documentElement.classList.add('js');
   lock.addEventListener('animationend',function(){lock.classList.remove('is-wrong');});
 })();
 
-/* ---- 点卡片看大图：透明玻璃层，不跳转 ---- */
+/* ---- 点卡片看大图：透明玻璃层；一张以上照片叠成一摞卡片 ---- */
 (function(){
   var grid=document.getElementById('ghGrid');
   var vw=document.getElementById('ghViewer');
-  var vImg=document.getElementById('ghViewImg');
+  var stack=document.getElementById('ghStack');
   var vNone=document.getElementById('ghViewNone');
   var vNo=document.getElementById('ghViewNo');
   var vName=document.getElementById('ghViewName');
   var vNote=document.getElementById('ghViewNote');
   var vStat=document.getElementById('ghViewStat');
+  var pager=document.getElementById('ghViewPager');
+  var vCount=document.getElementById('ghViewCount');
   if(!grid||!vw)return;
+
+  var shots=[],idx=0;
 
   function txt(card,sel){var el=card.querySelector(sel);return el?el.textContent.trim():'';}
 
-  function open(card){
+  function collect(card){
     var art=card.querySelector('.gh-card__art');
-    var img=art?art.querySelector('img'):null;
-    if(img){
-      vImg.src=img.currentSrc||img.src;
-      vImg.alt=img.alt||'';
-      vImg.hidden=false;
-      vNone.hidden=true;
-    }else{
-      vImg.hidden=true;
-      vImg.removeAttribute('src');
-      vNone.hidden=false;
+    if(!art)return [];
+    var main=art.querySelector('img');
+    var list=[],i,u,extra;
+    if(main){
+      var baseName=(main.alt||'角色').replace(/\s*肖像$/,'');
+      list.push({src:main.currentSrc||main.src,alt:main.alt||'角色'});
+      extra=(art.getAttribute('data-shots')||'').split(',');
+      for(i=0;i<extra.length;i++){
+        u=extra[i].trim();
+        if(!u)continue;
+        list.push({src:new URL(u,document.baseURI).href,alt:baseName+' 照片 '+(i+2)});
+      }
     }
+    return list;
+  }
+
+  function measure(){
+    var top=stack.querySelector('.gh-shot[data-depth="0"] img');
+    if(!top||!top.naturalWidth)return;
+    var r=top.naturalWidth/top.naturalHeight;
+    var maxH=Math.min(window.innerHeight*0.62,600),maxW=Math.min(window.innerWidth*0.70,620);
+    var w=maxW,h=w/r;
+    if(h>maxH){h=maxH;w=h*r;}
+    stack.style.width=Math.round(w)+'px';
+    stack.style.height=Math.round(h)+'px';
+  }
+
+  function paint(){
+    var figs=stack.children,n=shots.length,j,f,s,im;
+    for(j=0;j<n;j++){
+      f=figs[j];s=shots[(idx+j)%n];im=f.firstChild;
+      if(im.getAttribute('src')!==s.src){im.src=s.src;im.alt=s.alt;}
+      f.setAttribute('data-depth',String(j));
+      f.style.zIndex=String(60-j);
+      if(j===0){f.removeAttribute('aria-hidden');}else{f.setAttribute('aria-hidden','true');}
+    }
+    if(vCount)vCount.textContent=(idx+1)+' / '+n;
+    var top=figs[0]?figs[0].firstChild:null;
+    if(top){ if(top.complete){measure();}else{top.addEventListener('load',measure);} }
+  }
+
+  function build(){
+    stack.innerHTML='';
+    for(var k=0;k<shots.length;k++){
+      var fig=document.createElement('figure');
+      fig.className='gh-shot';
+      var im=document.createElement('img');
+      im.decoding='async';
+      fig.appendChild(im);
+      stack.appendChild(fig);
+    }
+    paint();
+  }
+
+  function step(d){
+    if(shots.length<2)return;
+    idx=(idx+d+shots.length)%shots.length;
+    paint();
+  }
+
+  function open(card){
+    shots=collect(card);
+    idx=0;
     vNo.textContent=txt(card,'.gh-no');
     vName.textContent=txt(card,'.gh-card__name');
     vNote.textContent=txt(card,'.gh-card__note');
     vStat.textContent=txt(card,'.gh-card__ft span');
+    if(shots.length){
+      vNone.hidden=true;
+      stack.hidden=false;
+      build();
+    }else{
+      stack.hidden=true;
+      stack.innerHTML='';
+      vNone.hidden=false;
+    }
+    pager.hidden=!(shots.length>1);
     vw.hidden=false;
     document.documentElement.style.overflow='hidden';
   }
@@ -277,7 +348,8 @@ document.documentElement.classList.add('js');
   function close(){
     vw.hidden=true;
     document.documentElement.style.overflow='';
-    setTimeout(function(){if(vw.hidden){vImg.removeAttribute('src');}},260);
+    stack.hidden=true;
+    setTimeout(function(){if(vw.hidden){stack.innerHTML='';shots=[];}},280);
     if(vw._last)vw._last.focus({preventScroll:true});
   }
 
@@ -299,11 +371,18 @@ document.documentElement.classList.add('js');
   });
 
   vw.addEventListener('click',function(e){
+    var nav=e.target.closest('[data-nav]');
+    if(nav){step(nav.getAttribute('data-nav')==='next'?1:-1);return;}
+    if(e.target.closest('.gh-stack')){step(1);return;}
     if(e.target===vw||e.target.closest('[data-view-close]'))close();
   });
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&!vw.hidden)close();
+    if(vw.hidden)return;
+    if(e.key==='Escape'){close();return;}
+    if(e.key==='ArrowRight'){step(1);}
+    if(e.key==='ArrowLeft'){step(-1);}
   });
+  window.addEventListener('resize',function(){if(!vw.hidden)measure();});
 
   /* 卡片本身可聚焦（键盘也能打开） */
   [].forEach.call(grid.querySelectorAll('.gh-card'),function(c){
