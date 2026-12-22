@@ -141,7 +141,7 @@ h1 sup{font-size:.2em;vertical-align:super;letter-spacing:0;color:var(--accent);
 .tags li{border:1px solid var(--line-strong);padding:4px 10px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 
 /* 入口卡（首页三块导航） */
-.entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
 .entry{display:block;padding:clamp(20px,3vw,34px) clamp(18px,3vw,28px) clamp(26px,3.4vw,40px) 0;border-right:1px solid var(--line);transition:padding .25s}
 .entry:last-child{border-right:0}
 .entry:hover{padding-left:0}

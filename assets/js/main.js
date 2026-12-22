@@ -77,7 +77,7 @@
     sections.forEach(function (s) { navIO.observe(s); });
   }
 
-  /* 5 内容筛选（作品 / 笔记共用） ----------------------------------------- */
+  /* 5 内容筛选（鉴赏页分类） ---------------------------------------------- */
   var pad2 = function (n) { return String(n).padStart(2, '0'); };
   function chipName(chip) {
     return Array.prototype.map.call(chip.childNodes, function (n) {

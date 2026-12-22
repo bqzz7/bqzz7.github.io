@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>白琦 · 个人门户 — 设计 / 摄影 / 笔记 / 小工具</title>
-<meta name="description" content="白琦的个人门户：视觉设计、摄影、游戏与一点点代码。作品、笔记、友链和一些自己写的小工具都放在这里。">
+<title>白琦 · 个人门户 — 设计 / 摄影 / 小工具</title>
+<meta name="description" content="白琦的个人门户：视觉设计、摄影、游戏与一点点代码。作品、友链和一些自己写的小工具都放在这里。">
 <meta name="author" content="白琦">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
 <link rel="preload" href="./assets/fonts/site-sans.58d7384b.woff2" as="font" type="font/woff2">
-<link rel="stylesheet" href="./assets/css/style.css?v=4">
+<link rel="stylesheet" href="./assets/css/style.css?v=5">
 <script>
 /* 尽早定主题，避免闪烁 */
 (function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -39,10 +39,9 @@ document.documentElement.classList.add('js');
   <nav class="rail__nav" aria-label="主导航">
     <a href="./index.html" class="is-active" aria-current="page"><b>01</b>首页</a>
     <a href="./works.html"><b>02</b>鉴赏</a>
-    <a href="./notes.html"><b>03</b>笔记</a>
-    <a href="./about.html"><b>04</b>关于</a>
-    <a href="./links.html"><b>05</b>友链</a>
-    <a href="./lab.html"><b>06</b>工具箱</a>
+    <a href="./about.html"><b>03</b>关于</a>
+    <a href="./links.html"><b>04</b>友链</a>
+    <a href="./lab.html"><b>05</b>工具箱</a>
   </nav>
   <div class="rail__foot">
     <a href="mailto:969379064@qq.com">969379064@qq.com</a>
@@ -62,7 +61,7 @@ document.documentElement.classList.add('js');
     <section class="hero" id="top">
       <div class="hero__kicker">
         <span>Personal Portal — 2026 <b>/</b> China</span>
-        <span>Design · Photo · Notes · Code</span>
+        <span>Design · Photo · Code</span>
       </div>
       <h1>白琦<sup>01</sup></h1>
       <div class="hero__sub">
@@ -100,14 +99,8 @@ document.documentElement.classList.add('js');
           <p>所谓设计，对我来说就是东拼西凑，因为我没技术力(╥﹏╥)</p>
           <span class="go">瞅一瞅 →</span>
         </a>
-        <a class="entry reveal" href="./notes.html">
-          <span class="n">03 / NOTES</span>
-          <h3>可能是笔记</h3>
-          <p>我会慢慢写的.....</p>
-          <span class="go">翻一翻 →</span>
-        </a>
         <a class="entry reveal" href="./about.html">
-          <span class="n">04 / ABOUT</span>
+          <span class="n">03 / ABOUT</span>
           <h3>可能是本人</h3>
           <p>胡编乱造中</p>
           <span class="go">见一见 →</span>
@@ -115,50 +108,10 @@ document.documentElement.classList.add('js');
       </div>
     </section>
 
-    <!-- 最新笔记 -->
-    <section class="sec" id="latest" aria-labelledby="latest-h">
-      <header class="sec__hd">
-        <h2 id="latest-h"><i>02</i>最近在写</h2>
-        <a class="more" href="./notes.html">全部笔记 →</a>
-      </header>
-      <ol class="notes">
-        <li class="reveal">
-          <a class="note" href="./notes/hello.html">
-            <span class="note__d">2026.11.25</span>
-            <span>
-              <span class="note__t">把单页拆成多页：这个门户怎么搭的</span>
-              <span class="note__x">零依赖、零构建、纯手写 HTML。讲清楚目录结构、共享样式和为什么不上框架。</span>
-            </span>
-            <span class="note__tag">site</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="note" href="./notes/grid.html">
-            <span class="note__d">2026.11.01</span>
-            <span>
-              <span class="note__t">尝试使用相机EOS R，尝试接触Agent来完成工作，有点难</span>
-              <span class="note__x">相机刚到，Agent 也是头一次上手：能出活，但都不算顺手。</span>
-            </span>
-            <span class="note__tag">photo</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="note" href="./notes/night.html">
-            <span class="note__d">2026.10.29</span>
-            <span>
-              <span class="note__t">新的环境，我还是不善言辞</span>
-              <span class="note__x">换了地方住，话还是不太会说。夜里先拍了几张凑数。</span>
-            </span>
-            <span class="note__tag">photo</span>
-          </a>
-        </li>
-      </ol>
-    </section>
-
     <!-- 联系 -->
     <section class="sec sec--last" id="contact" aria-labelledby="contact-h">
       <header class="sec__hd">
-        <h2 id="contact-h"><i>03</i>联系</h2>
+        <h2 id="contact-h"><i>02</i>联系</h2>
         <span class="en">Contact</span>
       </header>
       <div class="contact">
@@ -190,7 +143,7 @@ document.documentElement.classList.add('js');
 <div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="站内搜索">
   <div class="search__box">
     <div class="search__hd">
-      <input id="searchInput" type="search" placeholder="搜作品、笔记、关键词…" autocomplete="off" aria-label="搜索关键词">
+      <input id="searchInput" type="search" placeholder="搜作品、关键词…" autocomplete="off" aria-label="搜索关键词">
       <kbd>ESC</kbd>
       <button class="theme" type="button" data-search-close aria-label="关闭搜索">✕</button>
     </div>

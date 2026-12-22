@@ -9,13 +9,7 @@
 ```
 .
 ├── index.html            首页
-├── works.html            作品（分类筛选 + 灯箱）
-├── notes.html            笔记列表（标签筛选）
-├── notes/                单篇笔记
-│   ├── hello.html        这个门户怎么搭的
-│   ├── grid.html         clamp 的用法
-│   ├── night.html        夜景拍摄
-│   └── 2025.html         年终回顾
+├── works.html            鉴赏（分类筛选 + 灯箱）
 ├── about.html            关于 + 时间线
 ├── links.html            友链
 ├── lab.html              工具箱（时间戳 / 文本统计 / JSON）
@@ -52,7 +46,6 @@ npx serve .
 | 主色 / 字体 | `assets/css/style.css` 顶部 `:root` 的 `--accent`、`--sans`、`--mono` |
 | 深色配色 | 同文件 `:root[data-theme="dark"]` |
 | 作品图 | 把 `<span class="card__media ph ...">` 换成 `<img src="./assets/img/xxx.jpg" alt="…" loading="lazy">`，外层比例已锁好 |
-| 新增笔记 | 复制 `notes/hello.html` 改内容 → 在 `notes.html` 列表加一条 → 补进 `data/search.json` 与 `sitemap.xml` |
 | 工具箱 | `lab.html` 加一个 `.tool` 卡片，逻辑写进 `assets/js/main.js` 第 10 段 |
 
 ## 发布
