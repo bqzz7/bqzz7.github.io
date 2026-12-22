@@ -3,142 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>名录 — 白琦 · 个人门户</title>
-<meta name="description" content="按编号一条一条记下来的名录：每一个编号是一个角色、一件人设、一个还在做的东西。">
+<title>07 Ghost</title>
+<meta name="description" content="十格。">
 <meta name="author" content="白琦">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://bqzz7.github.io/roster.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="白琦 · 个人门户">
-<meta property="og:title" content="名录 — 白琦">
-<meta property="og:description" content="编号不改，位次不动：一个一个记着。">
-<meta property="og:url" content="https://bqzz7.github.io/roster.html">
-<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#08080a">
 <link rel="icon" href="./favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./assets/img/icon-192.png">
-<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
-<link rel="preload" href="./assets/fonts/site-sans.58d7384b.woff2" as="font" type="font/woff2">
-<link rel="stylesheet" href="./assets/css/style.css?v=6">
-<script>
-(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-document.documentElement.classList.add('js');
-</script>
+<style>
+:root{
+  --bg:#08080a;
+  --ink:#eaeae6;
+  --line:rgba(234,234,230,.26);
+  --line-hi:rgba(234,234,230,.62);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  overflow:auto;
+}
+a.back{
+  position:fixed;
+  left:clamp(14px,2vw,26px);
+  top:clamp(12px,2vw,24px);
+  color:var(--line-hi);
+  text-decoration:none;
+  font-size:15px;
+  line-height:1;
+  opacity:.32;
+  transition:opacity .25s ease;
+  z-index:2;
+}
+a.back:hover,a.back:focus-visible{opacity:.85}
+
+.board{
+  --h:min(84vh,calc(92vw / 0.786));
+  --g:calc(var(--h) * 0.034);
+  height:var(--h);
+  width:calc(var(--h) * 0.786);
+}
+.plate{
+  height:100%;
+  width:100%;
+  border:1px solid var(--line);
+  padding:var(--g);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(4,minmax(0,1fr));
+  gap:var(--g);
+}
+.cell{
+  position:relative;
+  border:1px solid var(--line);
+  transition:border-color .3s ease,background .3s ease;
+}
+.cell:nth-child(10){grid-column:2}
+.cell i{
+  position:absolute;
+  left:calc(var(--h) * 0.013);
+  top:calc(var(--h) * 0.010);
+  font-style:normal;
+  font-size:calc(var(--h) * 0.017);
+  letter-spacing:.18em;
+  color:var(--ink);
+  opacity:.5;
+  transition:opacity .3s ease;
+}
+.cell:hover{border-color:rgba(234,234,230,.5);background:rgba(234,234,230,.022)}
+.cell:hover i{opacity:.9}
+@media (max-width:640px){
+  .plate{padding:calc(var(--h) * 0.05);gap:calc(var(--h) * 0.05)}
+}
+</style>
 </head>
-<body data-root="./">
-<a class="skip" href="#main">跳到正文</a>
-
-<aside class="rail">
-  <a class="rail__brand" href="./index.html">白琦<span>Bai Qi / bqzz7</span></a>
-  <nav class="rail__nav" aria-label="主导航">
-    <a href="./index.html"><b>01</b>首页</a>
-    <a href="./works.html"><b>02</b>鉴赏</a>
-    <a href="./about.html"><b>03</b>关于</a>
-    <a href="./links.html"><b>04</b>友链</a>
-    <a href="./lab.html"><b>05</b>工具箱</a>
-    <a href="./roster.html" class="is-active" aria-current="page"><b>07</b>名录</a>
-  </nav>
-  <div class="rail__foot">
-    <a href="mailto:969379064@qq.com">969379064@qq.com</a>
-    <span class="rail__dot"><i></i>Wandering aimlessly~</span>
-    <div class="rail__row">
-      <button class="theme" id="themeToggle" type="button" aria-pressed="false" aria-label="切换深浅色">
-        <span class="theme__label">Dark</span>
-      </button>
-      <button class="theme" type="button" data-search-open aria-label="搜索（Ctrl+K）">Ctrl K</button>
-    </div>
+<body>
+<a class="back" href="./index.html" aria-label="返回首页">←</a>
+<main class="board" aria-label="角色格">
+  <div class="plate">
+    <span class="cell"><i>I</i></span>
+    <span class="cell"><i>II</i></span>
+    <span class="cell"><i>III</i></span>
+    <span class="cell"><i>IV</i></span>
+    <span class="cell"><i>V</i></span>
+    <span class="cell"><i>VI</i></span>
+    <span class="cell"><i>VII</i></span>
+    <span class="cell"><i>VIII</i></span>
+    <span class="cell"><i>IX</i></span>
+    <span class="cell"><i>X</i></span>
   </div>
-</aside>
-
-<div class="shell">
-  <main id="main">
-    <header class="page-hd">
-      <span class="mono">07 — 名录 / 04</span>
-      <h1>名录</h1>
-      <p>编号不改，位次不动，一条一条记着</p>
-    </header>
-
-    <section class="sec sec--last" aria-labelledby="roster-h">
-      <header class="sec__hd">
-        <h2 id="roster-h"><i>01</i>全部条目</h2>
-        <span class="en">All / 04</span>
-      </header>
-
-      <div class="roster__meta">
-        <span>合计 <b>04</b></span>
-        <span>已完成 <b>02</b></span>
-        <span>进行中 <b>02</b></span>
-        <span>图例：<b>已完成</b> · <b style="color:var(--accent)">进行中</b> · 搁置</span>
-      </div>
-
-      <ol class="roster">
-        <li class="rim">
-          <span class="rim__no">01</span>
-          <div class="rim__body">
-            <h3 class="rim__t">白玖</h3>
-            <p class="rim__sub">原创角色 · Original</p>
-            <p class="rim__x">冷面、克制、不说话的那个。人设卡反复修订中，以图为准、文字跟着图改。</p>
-          </div>
-          <span class="rim__st rim__st--wip">进行中</span>
-        </li>
-
-        <li class="rim">
-          <span class="rim__no">02</span>
-          <div class="rim__body">
-            <h3 class="rim__t">周平</h3>
-            <p class="rim__sub">岳山基础版时装 · Cos</p>
-            <p class="rim__x">给自己做的一套 cos 服，手册已经归档，剩下裁片和上身效果还没定。</p>
-          </div>
-          <span class="rim__st rim__st--wip">进行中</span>
-        </li>
-
-        <li class="rim">
-          <span class="rim__no">03</span>
-          <div class="rim__body">
-            <h3 class="rim__t">宁红叶</h3>
-            <p class="rim__sub">永劫无间 · 同人</p>
-            <p class="rim__x">插画师 Leo 的科幻风同人皮肤，2021 · GGAC。已经在鉴赏页里挂出来了。</p>
-          </div>
-          <span class="rim__st rim__st--done">已完成</span>
-        </li>
-
-        <li class="rim">
-          <span class="rim__no">04</span>
-          <div class="rim__body">
-            <h3 class="rim__t">岳山</h3>
-            <p class="rim__sub">永劫无间 · 主视觉</p>
-            <p class="rim__x">月夜浮空石台上的背影，首页那张大图，点开能摸到彩蛋。</p>
-          </div>
-          <span class="rim__st rim__st--done">已完成</span>
-        </li>
-      </ol>
-
-      <p class="mono" style="margin-top:32px">条目按编号排列，新增一律往后接，不插队、不改号。</p>
-    </section>
-  </main>
-
-  <footer class="ft">
-    <span>© <span data-year>2026</span> 白琦 — Hand-written HTML</span>
-    <span>No framework · No tracking</span>
-    <a href="./index.html">Index ↑</a>
-  </footer>
-</div>
-
-<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="站内搜索">
-  <div class="search__box">
-    <div class="search__hd">
-      <input id="searchInput" type="search" placeholder="搜作品、关键词…" autocomplete="off" aria-label="搜索关键词">
-      <kbd>ESC</kbd>
-      <button class="theme" type="button" data-search-close aria-label="关闭搜索">✕</button>
-    </div>
-    <div class="search__list" id="searchList" role="listbox"></div>
-    <div class="search__ft"><span>↑ ↓ 选择 · Enter 打开</span><span>本地索引 · 无追踪</span></div>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="./assets/js/main.js?v=6" defer></script>
+</main>
 </body>
 </html>

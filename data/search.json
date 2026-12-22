@@ -38,10 +38,10 @@
       "keywords": "工具 时间戳 json 格式化 字数统计 lab"
     },
     {
-      "title": "名录 — 按编号排列",
+      "title": "Ghost — 十格",
       "url": "roster.html",
       "tag": "page",
-      "summary": "像基因原体目录那样，一条一条记着：编号、名称、出处、状态。",
+      "summary": "十个方格，按罗马数字排列。",
       "keywords": "名录 目录 编号 角色 人设 原体 roster codex"
     }
   ]
