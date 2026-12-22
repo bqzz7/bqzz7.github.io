@@ -521,23 +521,218 @@ h1,.page-hd h1,.article__hd h1,.sec__hd h2,.prose h2,.contact h2{font-family:var
 }
 
 
-/* ---------------- 17 名录（07 条目） ---------------- */
-.roster__meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 30px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.roster__meta b{color:var(--ink);font-weight:700}
-.roster{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
-.rim{display:grid;grid-template-columns:clamp(52px,7vw,84px) minmax(0,1fr) auto;gap:clamp(14px,2.4vw,32px);align-items:start;padding:clamp(18px,2.4vw,26px) clamp(6px,1vw,14px);border-bottom:1px solid var(--line);transition:background .2s}
-.rim:hover{background:var(--paper-2)}
-.rim__no{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--ink)}
-.rim__body{min-width:0}
-.rim__t{margin:0;font-size:clamp(1.05rem,1.7vw,1.3rem);font-weight:700;letter-spacing:-.01em}
-.rim__sub{margin:7px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.rim__x{margin:11px 0 0;font-size:12.5px;line-height:1.85;color:var(--muted);max-width:60ch}
-.rim__st{font-family:var(--mono);font-size:9px;letter-spacing:.16em;padding:5px 10px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.rim__st--done{color:var(--ink);border-color:var(--line-strong);background:var(--paper-2)}
-.rim__st--wip{color:var(--accent);border-color:var(--accent)}
-.rim__st--hold{color:var(--muted);border-style:dashed}
-@media (max-width:760px){
-  .rim{grid-template-columns:auto minmax(0,1fr);gap:12px 16px}
-  .rim__no{font-size:1.4rem}
-  .rim__st{grid-column:2;justify-self:start}
+
+/* ---------------- 17 Ghost（07 档案） ----------------
+   当前只启用一套：archive = 卷宗版式 + 暗房黑配色。
+   另三套（darkroom 暗房 / plaque 铭牌 / atlas 标本册）保留为备用，
+   若要换回，把 roster.html 里的 data-skin 改成对应名字即可。
+   -------------------------------------------------------------------------- */
+/* Ghost 页整体换色时不要走 body 的颜色过渡，避免变量切换卡在中间态 */
+:root[data-skin] body{transition:none}
+:root[data-skin="archive"]{--paper:#14161b;--paper-2:#1a1d24;--ink:#ecebe4;--ink-2:#c4c2ba;--muted:#8d909a;--line:#2b2f39;--line-strong:#ecebe4;--accent:#d8a657}
+:root[data-skin="darkroom"]{--paper:#14161b;--paper-2:#1a1d24;--ink:#ecebe4;--ink-2:#c4c2ba;--muted:#8d909a;--line:#2b2f39;--line-strong:#ecebe4;--accent:#d8a657}
+:root[data-skin="plaque"]{--paper:#e8e7e3;--paper-2:#dedcd6;--ink:#1c1d1e;--ink-2:#454648;--muted:#797a7c;--line:#cbc9c2;--line-strong:#222325;--accent:#3a4a5c}
+:root[data-skin="atlas"]{--paper:#efe7d6;--paper-2:#e8dfcc;--ink:#2a2418;--ink-2:#4d4433;--muted:#877c66;--line:#d8ccb4;--line-strong:#2a2418;--accent:#a34a2c}
+
+/* 页头：只留一排统计，不放标题与说明 */
+.gh-hd{padding:clamp(16px,2.2vw,26px) 0 clamp(14px,2vw,20px);border-bottom:1px solid var(--line-strong)}
+/* 本页配色固定为暗房黑，深浅切换按钮在这里无意义，藏起来免得误点 */
+:root[data-skin="archive"] #themeToggle{display:none}
+
+/* 统计条 */
+.gh-stat{display:flex;flex-wrap:wrap;gap:0;margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gh-stat div{display:flex;align-items:baseline;gap:8px;padding:10px 22px 10px 0;margin-right:22px;border-right:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.gh-stat div:last-child{border-right:0}
+.gh-stat b{font-family:var(--serif);font-size:18px;letter-spacing:0;color:var(--ink);font-weight:700}
+
+/* 网格 */
+.gh-wrap{padding:clamp(26px,3.6vw,44px) 0 clamp(40px,6vw,76px)}
+.gh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,26px)}
+
+/* 卡片 */
+.gh-card{position:relative;display:flex;flex-direction:column;padding:clamp(14px,1.6vw,20px);border:1px solid var(--line);background:var(--paper-2);transition:border-color .25s ease,transform .25s ease}
+.gh-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.gh-card__hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.gh-no{font-family:var(--serif);font-size:19px;line-height:1;letter-spacing:.02em;color:var(--ink);font-weight:700}
+.gh-code{font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.gh-card__art{position:relative;margin:13px 0 0;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.gh-card__art img{width:100%;height:100%;object-fit:cover}
+.gh-none{text-align:center;font-family:var(--mono);font-size:8.5px;line-height:2.1;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);opacity:.75}
+.gh-card__name{margin:13px 0 0;font-family:var(--serif);font-size:clamp(1.02rem,1.6vw,1.2rem);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.gh-card__type{margin:5px 0 0;font-family:var(--mono);font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.gh-card__note{margin:9px 0 0;font-size:12px;line-height:1.85;color:var(--ink-2);min-height:3.2em}
+.gh-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:11px}
+.gh-tags li{padding:2px 7px;border:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gh-card__ft{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:11px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+
+/* 空档 / 构思中 */
+.gh-card[data-status="blank"]{background:transparent;border-style:dashed}
+.gh-card[data-status="blank"] .gh-card__art{border-style:dashed;background:transparent}
+.gh-card[data-status="blank"] .gh-card__name{color:var(--muted);font-weight:400}
+/* 状态：待续的卡名淡一档，在档/已查阅正常，已迷失的整张压暗一点 */
+.gh-card[data-status="pending"] .gh-card__name{color:var(--muted);font-weight:400}
+.gh-card[data-status="pending"] .gh-none{opacity:.5}
+.gh-card[data-status="lost"] .gh-card__name{color:var(--ink);font-weight:400}
+.gh-card[data-status="lost"] .gh-none{opacity:.45}
+.gh-card[data-status="lost"] .gh-card__note{color:var(--muted)}
+.gh-card[data-status="wip"] .gh-code{color:var(--accent)}
+
+/* 封存卡（第十张） */
+.gh-lock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:100%;padding:clamp(20px,2.4vw,28px);text-align:center;border:1px dashed var(--line-strong);background:transparent}
+.gh-lock__no{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2rem);letter-spacing:.08em;color:var(--ink)}
+.gh-lock__hint{font-family:var(--mono);font-size:8.5px;line-height:1.9;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.gh-lock__row{display:flex;width:100%;max-width:15em;margin-top:6px;border-bottom:1px solid var(--line-strong)}
+.gh-lock input{flex:1;min-width:0;padding:7px 2px;border:0;background:none;color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-align:center;outline:none}
+.gh-lock input::placeholder{color:var(--muted);letter-spacing:.24em;opacity:.7}
+.gh-lock button{flex:none;padding:7px 10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-left:1px solid var(--line)}
+.gh-lock button:hover{color:var(--accent)}
+.gh-lock__msg{min-height:1.1em;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--accent)}
+.gh-lock.is-wrong{animation:eggShake .32s ease}
+.gh-card.is-revealed{animation:ghRise .5s ease both}
+@keyframes ghRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 皮肤装饰：01 卷宗 —— 左侧装订孔 + 纸面微光 */
+:root[data-skin="archive"] .gh-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.55)}
+:root[data-skin="archive"] .gh-card::before{content:"";position:absolute;left:6px;top:16px;width:5px;height:5px;border-radius:50%;background:var(--line);box-shadow:0 14px 0 var(--line),0 28px 0 var(--line);opacity:.9;background:color-mix(in srgb,var(--ink) 22%,var(--line))}
+:root[data-skin="archive"] .gh-card{padding-left:calc(clamp(14px,1.6vw,20px) + 8px)}
+
+/* 皮肤装饰：02 暗房 —— 内发光 + 底片齿孔 */
+:root[data-skin="darkroom"]{--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E")}
+:root[data-skin="darkroom"] .gh-card{background:linear-gradient(170deg,#1c1f27,#16181e);border-color:#2c313b}
+:root[data-skin="darkroom"] .gh-card:hover{border-color:rgba(216,166,87,.5)}
+:root[data-skin="darkroom"] .gh-card__art{box-shadow:inset 0 0 46px rgba(216,166,87,.1);background:radial-gradient(120% 100% at 50% 0%,rgba(216,166,87,.09),transparent 60%),#0f1116}
+:root[data-skin="darkroom"] .gh-card:hover .gh-card__art{box-shadow:inset 0 0 60px rgba(216,166,87,.16)}
+:root[data-skin="darkroom"] .gh-lock{border-color:rgba(236,235,228,.28)}
+
+/* 皮肤装饰：03 铭牌 —— 金属压边 + 刻字 */
+:root[data-skin="plaque"] .gh-card{background:linear-gradient(155deg,#efeee9,#dcdad3 55%,#e3e1db);border:1px solid #c3c0b8;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.07)}
+:root[data-skin="plaque"] .gh-card__name{text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(0,0,0,.18)}
+:root[data-skin="plaque"] .gh-no{text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 1px rgba(0,0,0,.2);letter-spacing:.1em}
+:root[data-skin="plaque"] .gh-card__art{border-color:#c3c0b8;background:linear-gradient(160deg,#dedcd6,#cfcdc7)}
+:root[data-skin="plaque"] .gh-card[data-status="blank"] .gh-card__art{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,0,0,.035) 6px 7px)}
+
+/* 皮肤装饰：04 标本册 —— 格网纸 + 章角标 */
+:root[data-skin="atlas"] .gh-grid{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px;padding:clamp(10px,1.4vw,16px)}
+:root[data-skin="atlas"] .gh-card{background:rgba(250,246,236,.94);box-shadow:0 1px 2px rgba(60,44,20,.07)}
+ :root[data-skin="atlas"] .gh-card__art::after{content:"GHOST";position:absolute;right:9px;bottom:9px;top:auto;transform:rotate(-14deg);font-family:var(--mono);font-size:8px;letter-spacing:.3em;color:var(--accent);opacity:.28;pointer-events:none}
+:root[data-skin="atlas"] .gh-card__note{font-family:var(--kai);font-size:12.5px;line-height:1.9}
+:root[data-skin="atlas"] .gh-card__name{letter-spacing:.02em}
+
+/* 三列时第十张单独居中（照手绘稿第四行居中） */
+@media (min-width:1061px){
+  .gh-card--lock{grid-column:2;grid-row:4}
+}
+
+/* 响应式 */
+@media (max-width:1060px){
+  .gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gh-top{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:680px){
+  .gh-grid{grid-template-columns:minmax(0,1fr)}
+  .gh-stat div{padding-right:14px;margin-right:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gh-card,.gh-card:hover,.gh-card.is-revealed{transition:none;transform:none;animation:none}
+}
+
+/* 深色主题下的皮肤（暗房本身是暗的，不再另配） */
+:root[data-skin="archive"][data-theme="dark"]{--paper:#14161b;--paper-2:#1a1d24;--ink:#ecebe4;--ink-2:#c4c2ba;--muted:#8d909a;--line:#2b2f39;--line-strong:#ecebe4;--accent:#d8a657}
+:root[data-skin="plaque"][data-theme="dark"]{--paper:#1a1b1c;--paper-2:#232425;--ink:#eceae5;--ink-2:#b8b9ba;--muted:#8b8c8e;--line:#343638;--line-strong:#eceae5;--accent:#93a7bb}
+:root[data-skin="atlas"][data-theme="dark"]{--paper:#1c1810;--paper-2:#252016;--ink:#f0e7d5;--ink-2:#cec3ac;--muted:#93876f;--line:#39331f;--line-strong:#f0e7d5;--accent:#d1704a}
+
+:root[data-skin="plaque"][data-theme="dark"] .gh-card{background:linear-gradient(155deg,#2a2b2d,#202122);border-color:#3a3c3e;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.4)}
+:root[data-skin="plaque"][data-theme="dark"] .gh-card__name{text-shadow:0 1px 0 rgba(255,255,255,.14),0 -1px 1px rgba(0,0,0,.5)}
+:root[data-skin="plaque"][data-theme="dark"] .gh-card__art{background:linear-gradient(160deg,#242526,#1c1d1e);border-color:#3a3c3e}
+:root[data-skin="atlas"][data-theme="dark"] .gh-card{background:rgba(37,32,22,.94)}
+
+/* ================================================================
+   18 Ghost 大图查看（透明玻璃）
+   点任意卡片 → 弹一层毛玻璃，中央托起一张大图；不跳转、不刷新
+   ================================================================ */
+.gh-card{cursor:zoom-in}
+.gh-card--lock{cursor:default}
+.gh-card__art img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gh-card:hover .gh-card__art img{transform:scale(1.045)}
+
+.gh-viewer{
+  position:fixed;inset:0;z-index:120;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:clamp(14px,3.5vh,44px) clamp(12px,3.5vw,44px);
+  background:radial-gradient(115% 85% at 50% 0%,rgba(32,36,46,.42),rgba(6,7,10,.74));
+  -webkit-backdrop-filter:blur(9px) saturate(118%);
+  backdrop-filter:blur(9px) saturate(118%);
+  animation:ghVwFade .22s ease-out;
+}
+.gh-viewer[hidden]{display:none}
+@keyframes ghVwFade{from{opacity:0}to{opacity:1}}
+
+.gh-viewer__panel{
+  position:relative;
+  display:flex;flex-direction:column;gap:13px;
+  max-width:min(94vw,860px);max-height:92vh;
+  margin:0;padding:clamp(10px,1.4vw,16px);
+  border-radius:24px;
+  background:linear-gradient(155deg,
+    rgba(255,255,255,.22) 0%,
+    rgba(255,255,255,.08) 34%,
+    rgba(255,255,255,.03) 66%,
+    rgba(255,255,255,.11) 100%);
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:
+    0 54px 130px -32px rgba(0,0,0,.88),
+    0 16px 40px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(30px) saturate(162%) brightness(1.05);
+  backdrop-filter:blur(30px) saturate(162%) brightness(1.05);
+  animation:ghVwPop .3s cubic-bezier(.2,.8,.2,1);
+}
+
+/* 系统设置了“减少动画”时不依赖入场动画，保证一定可见 */
+@media (prefers-reduced-motion:reduce){
+  .gh-viewer,.gh-viewer__panel{animation:none}
+}
+@keyframes ghVwPop{from{opacity:0;transform:translateY(12px) scale(.965)}to{opacity:1;transform:none}}
+
+.gh-viewer__media{
+  position:relative;border-radius:15px;overflow:hidden;
+  background:#0a0c10;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 44px -18px rgba(0,0,0,.8);
+}
+.gh-viewer__media img{display:block;max-width:100%;max-height:calc(92vh - 148px);margin:0 auto;object-fit:contain}
+.gh-viewer__none{
+  display:grid;place-items:center;
+  min-width:min(72vw,470px);min-height:min(52vh,360px);
+  font-family:var(--mono);font-size:11px;letter-spacing:.26em;
+  color:rgba(242,241,234,.42);
+}
+.gh-viewer__none[hidden],.gh-viewer__media img[hidden]{display:none}
+
+.gh-viewer__meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:0 6px 3px;color:#f2f1ea}
+.gh-viewer__no{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(242,241,234,.6)}
+.gh-viewer__name{margin:0;font-size:19px;font-weight:500;letter-spacing:.05em;color:#f5f4ee}
+.gh-viewer__note{margin:0;font-size:12.5px;line-height:1.7;color:rgba(242,241,234,.72)}
+.gh-viewer__stat{
+  margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  padding:3px 8px;border-radius:2px;color:#d8a657;
+  border:1px solid rgba(216,166,87,.34);background:rgba(216,166,87,.08);
+}
+.gh-viewer__close{
+  position:absolute;top:9px;right:10px;z-index:3;
+  width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;line-height:1;
+  color:#f2f1ea;cursor:pointer;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:background .2s,transform .2s;
+}
+.gh-viewer__close:hover{background:rgba(255,255,255,.22);transform:rotate(90deg)}
+.gh-viewer__hint{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,241,234,.4)}
+
+@media (max-width:680px){
+  .gh-viewer__panel{border-radius:18px}
+  .gh-viewer__name{font-size:16px}
+  .gh-viewer__stat{margin-left:0}
 }

@@ -3,98 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>07 Ghost</title>
-<meta name="description" content="十格。">
+<title>一群幽灵</title>
+<meta name="description" content="查询中">
 <meta name="author" content="白琦">
-<meta name="theme-color" content="#08080a">
+<meta name="theme-color" content="#14161b">
+<link rel="canonical" href="https://bqzz7.github.io/roster.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="白琦 · 个人门户">
+<meta property="og:title" content="一群幽灵">
+<meta property="og:description" content="查询中">
+<meta property="og:url" content="https://bqzz7.github.io/roster.html">
+<meta property="og:locale" content="zh_CN">
 <link rel="icon" href="./favicon.ico" sizes="any">
-<style>
-:root{
-  --bg:#08080a;
-  --ink:#eaeae6;
-  --line:rgba(234,234,230,.26);
-  --line-hi:rgba(234,234,230,.62);
-}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  display:grid;
-  place-items:center;
-  font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif;
-  overflow:auto;
-}
-a.back{
-  position:fixed;
-  left:clamp(14px,2vw,26px);
-  top:clamp(12px,2vw,24px);
-  color:var(--line-hi);
-  text-decoration:none;
-  font-size:15px;
-  line-height:1;
-  opacity:.32;
-  transition:opacity .25s ease;
-  z-index:2;
-}
-a.back:hover,a.back:focus-visible{opacity:.85}
-
-.board{
-  --h:min(84vh,calc(92vw / 0.786));
-  --g:calc(var(--h) * 0.034);
-  height:var(--h);
-  width:calc(var(--h) * 0.786);
-}
-.plate{
-  height:100%;
-  width:100%;
-  border:1px solid var(--line);
-  padding:var(--g);
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  grid-template-rows:repeat(4,minmax(0,1fr));
-  gap:var(--g);
-}
-.cell{
-  position:relative;
-  border:1px solid var(--line);
-  transition:border-color .3s ease,background .3s ease;
-}
-.cell:nth-child(10){grid-column:2}
-.cell i{
-  position:absolute;
-  left:calc(var(--h) * 0.013);
-  top:calc(var(--h) * 0.010);
-  font-style:normal;
-  font-size:calc(var(--h) * 0.017);
-  letter-spacing:.18em;
-  color:var(--ink);
-  opacity:.5;
-  transition:opacity .3s ease;
-}
-.cell:hover{border-color:rgba(234,234,230,.5);background:rgba(234,234,230,.022)}
-.cell:hover i{opacity:.9}
-@media (max-width:640px){
-  .plate{padding:calc(var(--h) * 0.05);gap:calc(var(--h) * 0.05)}
-}
-</style>
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="preload" href="./assets/fonts/site-sans.58d7384b.woff2" as="font" type="font/woff2">
+<link rel="stylesheet" href="./assets/css/style.css?v=13">
+<script>
+(function(){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-skin','archive');})();
+document.documentElement.classList.add('js');
+</script>
 </head>
-<body>
-<a class="back" href="./index.html" aria-label="返回首页">←</a>
-<main class="board" aria-label="角色格">
-  <div class="plate">
-    <span class="cell"><i>I</i></span>
-    <span class="cell"><i>II</i></span>
-    <span class="cell"><i>III</i></span>
-    <span class="cell"><i>IV</i></span>
-    <span class="cell"><i>V</i></span>
-    <span class="cell"><i>VI</i></span>
-    <span class="cell"><i>VII</i></span>
-    <span class="cell"><i>VIII</i></span>
-    <span class="cell"><i>IX</i></span>
-    <span class="cell"><i>X</i></span>
+<body data-root="./">
+<a class="skip" href="#main">跳到正文</a>
+
+<aside class="rail">
+  <a class="rail__brand" href="./index.html">白琦<span>Bai Qi / bqzz7</span></a>
+  <nav class="rail__nav" aria-label="主导航">
+    <a href="./index.html"><b>01</b>首页</a>
+    <a href="./works.html"><b>02</b>鉴赏</a>
+    <a href="./about.html"><b>03</b>关于</a>
+    <a href="./links.html"><b>04</b>友链</a>
+    <a href="./lab.html"><b>05</b>工具箱</a>
+    <a href="./roster.html" class="is-active" aria-current="page"><b>07</b>Ghost</a>
+  </nav>
+  <div class="rail__foot">
+    <a href="mailto:969379064@qq.com">969379064@qq.com</a>
+    <span class="rail__dot"><i></i>Wandering aimlessly~</span>
+    <div class="rail__row">
+      <button class="theme" id="themeToggle" type="button" aria-pressed="false" aria-label="切换深浅色">
+        <span class="theme__label">Dark</span>
+      </button>
+      <button class="theme" type="button" data-search-open aria-label="搜索（Ctrl+K）">Ctrl K</button>
+    </div>
   </div>
-</main>
+</aside>
+
+<div class="shell">
+  <main id="main">
+    <header class="page-hd gh-hd">
+      <h1 class="sr-only">一群幽灵</h1>
+      <div class="gh-stat">
+        <div><b>01</b>已迷失</div>
+        <div><b>06</b>待续</div>
+        <div><b>02</b>在档</div>
+      </div>
+    </header>
+
+    <div class="gh-wrap">
+      <div class="gh-grid" id="ghGrid">
+
+        <article class="gh-card" data-status="lost">
+          <div class="gh-card__hd"><span class="gh-no">I</span><span class="gh-code">GH-001</span></div>
+          <div class="gh-card__art"><span class="gh-none">No<br>Portrait</span></div>
+          <h2 class="gh-card__name">忆</h2>
+          <p class="gh-card__note">已归档，功能下线。</p>
+          <div class="gh-card__ft"><span>已迷失</span></div>
+        </article>
+
+        <article class="gh-card" data-status="pending">
+          <div class="gh-card__hd"><span class="gh-no">II</span><span class="gh-code">GH-002</span></div>
+          <div class="gh-card__art"><span class="gh-none">No<br>Portrait</span></div>
+          <h2 class="gh-card__name">002</h2>
+          <p class="gh-card__note">寻找中。</p>
+          <div class="gh-card__ft"><span>待续</span></div>
+        </article>
+
+        <article class="gh-card" data-status="pending">
+          <div class="gh-card__hd"><span class="gh-no">III</span><span class="gh-code">GH-003</span></div>
+          <div class="gh-card__art"><span class="gh-none">No<br>Portrait</span></div>
+          <h2 class="gh-card__name">003</h2>
+          <p class="gh-card__note">寻找中。</p>
+          <div class="gh-card__ft"><span>待续</span></div>
+        </article>
+
+        <article class="gh-card" data-status="pending">
+          <div class="gh-card__hd"><span class="gh-no">IV</span><span class="gh-code">GH-004</span></div>
+          <div class="gh-card__art"><span class="gh-none">No<br>Portrait</span></div>
+          <h2 class="gh-card__name">004</h2>
+          <p class="gh-card__note">寻找中。</p>
+          <div class="gh-card__ft"><span>待续</span></div>
+        </article>
+
+        <article class="gh-card" data-status="pending">
+          <div class="gh-card__hd"><span class="gh-no">V</span><span class="gh-code">GH-005</span></div>
+          <div class="gh-card__art"><span class="gh-none">No<br>Portrait</span></div>
+          <h2 class="gh-card__name">005</h2>
+          <p class="gh-card__note">寻找中。</p>
+          <div class="gh-card__ft"><span>待续</span></div>
+        </article>
+
+        <article class="gh-card" data-status="pending">
+          <div class="gh-card__hd"><span class="gh-no">VI</span><span class="gh-code">GH-006</span></div>
+          <div class="gh-card__art"><span class="gh-none">No<br>Portrait</span></div>
+          <h2 class="gh-card__name">006</h2>
+          <p class="gh-card__note">寻找中。</p>
+          <div class="gh-card__ft"><span>待续</span></div>
+        </article>
+
+        <article class="gh-card" data-status="filed">
+          <div class="gh-card__hd"><span class="gh-no">VII</span><span class="gh-code">GH-007</span></div>
+          <div class="gh-card__art"><img src="./assets/img/ghost/07-白琦-肖像.jpg" alt="白琦 肖像" width="1100" height="1100" loading="lazy" decoding="async"></div>
+          <h2 class="gh-card__name">白琦</h2>
+          <p class="gh-card__note">一只嗷嗷待哺的小家伙。</p>
+          <div class="gh-card__ft"><span>在档</span></div>
+        </article>
+
+        <article class="gh-card" data-status="pending">
+          <div class="gh-card__hd"><span class="gh-no">VIII</span><span class="gh-code">GH-008</span></div>
+          <div class="gh-card__art"><span class="gh-none">No<br>Portrait</span></div>
+          <h2 class="gh-card__name">008</h2>
+          <p class="gh-card__note">寻找中。</p>
+          <div class="gh-card__ft"><span>待续</span></div>
+        </article>
+
+        <article class="gh-card" data-status="filed">
+          <div class="gh-card__hd"><span class="gh-no">IX</span><span class="gh-code">GH-009</span></div>
+          <div class="gh-card__art"><img src="./assets/img/ghost/09-白玖-肖像.jpg" alt="白玖 肖像" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <h2 class="gh-card__name">白玖</h2>
+          <p class="gh-card__note">操心大家的大姐姐。</p>
+          <div class="gh-card__ft"><span>在档</span></div>
+        </article>
+
+        <article class="gh-card gh-card--lock" id="ghLock">
+          <form class="gh-lock" id="ghForm" autocomplete="off">
+            <span class="gh-lock__no">Z</span>
+            <span class="gh-lock__hint">封存 · 需要口令</span>
+            <div class="gh-lock__row">
+              <input type="password" id="ghPass" name="pass" inputmode="latin" placeholder="Z" aria-label="口令" autocomplete="off">
+              <button type="submit">已获权限</button>
+            </div>
+            <span class="gh-lock__msg" id="ghMsg" role="status" aria-live="polite"></span>
+          </form>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="ft">
+    <span>© <span data-year>2026</span> 白琦 — Hand-written HTML</span>
+    <span>No framework · No tracking</span>
+    <a href="./index.html">Index ↑</a>
+  </footer>
+</div>
+
+<template id="ghXCard">
+  <div class="gh-card__hd"><span class="gh-no">Z</span></div>
+  <div class="gh-card__art"><span class="gh-none">No<br>Portrait</span></div>
+  <h2 class="gh-card__name">Z</h2>
+  <p class="gh-card__note">无规则的家伙。</p>
+  <div class="gh-card__ft"><span>已查阅</span></div>
+</template>
+
+<div class="gh-viewer" id="ghViewer" hidden role="dialog" aria-modal="true" aria-label="角色大图">
+  <figure class="gh-viewer__panel">
+    <button class="gh-viewer__close" type="button" data-view-close aria-label="关闭（ESC）">✕</button>
+    <div class="gh-viewer__media">
+      <img id="ghViewImg" alt="" decoding="async">
+      <span class="gh-viewer__none" id="ghViewNone" hidden>NO PORTRAIT</span>
+    </div>
+    <figcaption class="gh-viewer__meta">
+      <span class="gh-viewer__no" id="ghViewNo"></span>
+      <h3 class="gh-viewer__name" id="ghViewName"></h3>
+      <p class="gh-viewer__note" id="ghViewNote"></p>
+      <span class="gh-viewer__stat" id="ghViewStat"></span>
+    </figcaption>
+  </figure>
+  <span class="gh-viewer__hint">ESC 或点击外部关闭</span>
+</div>
+
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="search__box">
+    <div class="search__hd">
+      <input id="searchInput" type="search" placeholder="搜作品、关键词…" autocomplete="off" aria-label="搜索关键词">
+      <kbd>ESC</kbd>
+      <button class="theme" type="button" data-search-close aria-label="关闭搜索">✕</button>
+    </div>
+    <div class="search__list" id="searchList" role="listbox"></div>
+    <div class="search__ft"><span>↑ ↓ 选择 · Enter 打开</span><span>本地索引 · 无追踪</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./assets/js/main.js?v=6" defer></script>
+<script>
+(function(){
+  /* ---- 第十张：口令正确就原地换成一张新卡片，不跳转 ----
+     口令 2077。要改：把 PASS_HASH 换成新口令的 SHA-256 十六进制。
+     （前端校验，只挡随手一看，不能当真密码用） */
+  var PASS_HASH='2747827914badb5812593d43520b0bd181b165a3a798051652c22b3e8841873f';
+  var form=document.getElementById('ghForm');
+  var lock=document.getElementById('ghLock');
+  var input=document.getElementById('ghPass');
+  var msg=document.getElementById('ghMsg');
+
+  function hex(buf){return [].map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+  function sha256(s){
+    if(window.crypto&&crypto.subtle){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);}
+    var x=0;for(var i=0;i<s.length;i++){x=(x*31+s.charCodeAt(i))>>>0;}return Promise.resolve('djb2:'+x);
+  }
+  function fail(){
+    msg.textContent='错误';
+    lock.classList.remove('is-wrong');
+    void lock.offsetWidth;
+    lock.classList.add('is-wrong');
+    input.select();
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=input.value.trim().toLowerCase();
+    if(!v){fail();return;}
+    sha256(v).then(function(h){
+      if(h===PASS_HASH){
+        msg.textContent='';
+        lock.classList.remove('is-wrong');
+        lock.innerHTML='';
+        lock.classList.add('is-revealed');
+        lock.appendChild(document.getElementById('ghXCard').content.cloneNode(true));
+      }else{fail();}
+    });
+  });
+  lock.addEventListener('animationend',function(){lock.classList.remove('is-wrong');});
+})();
+
+/* ---- 点卡片看大图：透明玻璃层，不跳转 ---- */
+(function(){
+  var grid=document.getElementById('ghGrid');
+  var vw=document.getElementById('ghViewer');
+  var vImg=document.getElementById('ghViewImg');
+  var vNone=document.getElementById('ghViewNone');
+  var vNo=document.getElementById('ghViewNo');
+  var vName=document.getElementById('ghViewName');
+  var vNote=document.getElementById('ghViewNote');
+  var vStat=document.getElementById('ghViewStat');
+  if(!grid||!vw)return;
+
+  function txt(card,sel){var el=card.querySelector(sel);return el?el.textContent.trim():'';}
+
+  function open(card){
+    var art=card.querySelector('.gh-card__art');
+    var img=art?art.querySelector('img'):null;
+    if(img){
+      vImg.src=img.currentSrc||img.src;
+      vImg.alt=img.alt||'';
+      vImg.hidden=false;
+      vNone.hidden=true;
+    }else{
+      vImg.hidden=true;
+      vImg.removeAttribute('src');
+      vNone.hidden=false;
+    }
+    vNo.textContent=txt(card,'.gh-no');
+    vName.textContent=txt(card,'.gh-card__name');
+    vNote.textContent=txt(card,'.gh-card__note');
+    vStat.textContent=txt(card,'.gh-card__ft span');
+    vw.hidden=false;
+    document.documentElement.style.overflow='hidden';
+  }
+
+  function close(){
+    vw.hidden=true;
+    document.documentElement.style.overflow='';
+    setTimeout(function(){if(vw.hidden){vImg.removeAttribute('src');}},260);
+    if(vw._last)vw._last.focus({preventScroll:true});
+  }
+
+  grid.addEventListener('click',function(e){
+    var card=e.target.closest('.gh-card');
+    if(!card)return;
+    if(card.querySelector('form'))return; /* 未解锁的封存卡不弹 */
+    vw._last=card;
+    open(card);
+  });
+
+  grid.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var card=e.target.closest('.gh-card');
+    if(!card||card.querySelector('form'))return;
+    e.preventDefault();
+    vw._last=card;
+    open(card);
+  });
+
+  vw.addEventListener('click',function(e){
+    if(e.target===vw||e.target.closest('[data-view-close]'))close();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!vw.hidden)close();
+  });
+
+  /* 卡片本身可聚焦（键盘也能打开） */
+  [].forEach.call(grid.querySelectorAll('.gh-card'),function(c){
+    if(c.querySelector('form'))return;
+    c.setAttribute('tabindex','0');
+    c.setAttribute('role','button');
+    var n=c.querySelector('.gh-card__name');
+    c.setAttribute('aria-label','查看 '+(n?n.textContent.trim():'档案'));
+  });
+})();
+</script>
 </body>
 </html>
