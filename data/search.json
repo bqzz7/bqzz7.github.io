@@ -36,6 +36,13 @@
       "tag": "page",
       "summary": "纯静态网页，纯前端本地计算，数据都在浏览器里。",
       "keywords": "工具 时间戳 json 格式化 字数统计 lab"
+    },
+    {
+      "title": "名录 — 按编号排列",
+      "url": "roster.html",
+      "tag": "page",
+      "summary": "像基因原体目录那样，一条一条记着：编号、名称、出处、状态。",
+      "keywords": "名录 目录 编号 角色 人设 原体 roster codex"
     }
   ]
 }

@@ -520,3 +520,24 @@ h1,.page-hd h1,.article__hd h1,.sec__hd h2,.prose h2,.contact h2{font-family:var
   75%{transform:translateX(-3px)}
 }
 
+
+/* ---------------- 17 名录（07 条目） ---------------- */
+.roster__meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 30px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.roster__meta b{color:var(--ink);font-weight:700}
+.roster{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.rim{display:grid;grid-template-columns:clamp(52px,7vw,84px) minmax(0,1fr) auto;gap:clamp(14px,2.4vw,32px);align-items:start;padding:clamp(18px,2.4vw,26px) clamp(6px,1vw,14px);border-bottom:1px solid var(--line);transition:background .2s}
+.rim:hover{background:var(--paper-2)}
+.rim__no{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.rim__body{min-width:0}
+.rim__t{margin:0;font-size:clamp(1.05rem,1.7vw,1.3rem);font-weight:700;letter-spacing:-.01em}
+.rim__sub{margin:7px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rim__x{margin:11px 0 0;font-size:12.5px;line-height:1.85;color:var(--muted);max-width:60ch}
+.rim__st{font-family:var(--mono);font-size:9px;letter-spacing:.16em;padding:5px 10px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.rim__st--done{color:var(--ink);border-color:var(--line-strong);background:var(--paper-2)}
+.rim__st--wip{color:var(--accent);border-color:var(--accent)}
+.rim__st--hold{color:var(--muted);border-style:dashed}
+@media (max-width:760px){
+  .rim{grid-template-columns:auto minmax(0,1fr);gap:12px 16px}
+  .rim__no{font-size:1.4rem}
+  .rim__st{grid-column:2;justify-self:start}
+}
