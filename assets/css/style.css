@@ -3,9 +3,11 @@
    瑞士网格风：左侧固定栏 + 12 栏内容区，白底黑字，单一高亮色
    零依赖 / 零外链；深色模式由 [data-theme="dark"] 驱动
    目录：01 tokens · 02 base · 03 rail · 04 shell/hero · 05 通用分节
-        06 卡片/占位图 · 07 笔记 · 08 正文/目录/进度 · 09 筛选
+        06 卡片/占位图 · 08 正文/目录/进度 · 09 筛选
         10 联系/友链 · 11 工具 · 12 搜索 · 13 灯箱/提示
         14 404/页脚 · 15 动效 · 16 响应式
+        17 Ghost 档案卡（07 栏目）· 18 Ghost 大图查看（玻璃层 / 叠卡）
+   （原 07 笔记栏目已下线，对应样式已移除）
    ========================================================================== */
 
 /* ---------------- 00 fonts ----------------
@@ -203,15 +205,8 @@ h1 sup{font-size:.2em;vertical-align:super;letter-spacing:0;color:var(--accent);
 /* 有真实图片时去掉噪点肌理，别把照片糊上一层 */
 .hero__media::after,.card__art::after{background-image:none}
 
-/* ---------------- 07 笔记列表 ---------------- */
-.notes{display:grid;gap:0;border-top:1px solid var(--line)}
-.note{display:grid;grid-template-columns:clamp(72px,9vw,118px) minmax(0,1fr) auto;gap:clamp(12px,2.4vw,32px);align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:padding-left .25s}
-.note:hover{padding-left:8px}
-.note__d{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--accent)}
-.note__t{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
-.note__x{display:block;font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:4px}
-.note__tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;border:1px solid var(--line);padding:3px 8px}
-.note:hover .note__t{color:var(--accent)}
+/* ---------------- 07 笔记列表 —— 栏目已下线，样式一并移除 ---------------- */
+.empty{padding:28px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
 .empty{padding:28px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
 
 /* ---------------- 08 正文 / 目录 / 进度 ---------------- */
@@ -376,9 +371,6 @@ h1 sup{font-size:.2em;vertical-align:super;letter-spacing:0;color:var(--accent);
   h1{font-size:clamp(2.9rem,14vw,4.6rem)}
   .hero__img .ph{aspect-ratio:16/9}
   .sec{scroll-margin-top:112px}
-  .note{grid-template-columns:84px minmax(0,1fr);gap:4px 14px}
-  .note__tag{display:none}
-  .note__x{grid-column:1/-1}
   .prose{padding-top:24px}
 }
 @media (max-width:560px){
@@ -421,7 +413,7 @@ h1 sup{font-size:.2em;vertical-align:super;letter-spacing:0;color:var(--accent);
 .lb__bar span,.search__none{font-size:11.5px}
 
 /* 11px —— 叠在图片/边框上的极小字，仍然保底可读 */
-.rail__brand span,.ph__tag,.note__tag,.linkcard .n em,.tool__hd span,.path .yr,.path .tag,
+.rail__brand span,.ph__tag,.linkcard .n em,.tool__hd span,.path .yr,.path .tag,
 .search__item em,.search__ft,.search__hd kbd{font-size:11px}
 
 /* 字距放开：原来 .1–.14em 是给 9px 调的，12px 下会挤 */
